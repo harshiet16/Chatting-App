@@ -26,6 +26,10 @@ app.use(
 	})
 );
 
+app.get("/health", (req, res) => {
+	res.status(200).send("OK");
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api/users", userRoutes);
@@ -36,7 +40,7 @@ app.get("*", (req, res) => {
 	res.sendFile(path.join(__dirname, "frontend", "dist", "index.html"));
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, "0.0.0.0", () => {
 	connectToMongoDB();
 	console.log(`Server Running on port ${PORT}`);
 });
