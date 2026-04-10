@@ -15,8 +15,8 @@ export const SocketContextProvider = ({ children }) => {
 
 	useEffect(() => {
 		if (authUser) {
-			const socketUrl = import.meta.env.MODE === "development" ? "http://localhost:5000" : window.location.origin;
-		const socket = io(socketUrl, {
+			const socketUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+			const socket = io(socketUrl, {
 				query: {
 					userId: authUser._id,
 				},
