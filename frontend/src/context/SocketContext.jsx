@@ -11,6 +11,7 @@ export const useSocketContext = () => {
 export const SocketContextProvider = ({ children }) => {
 	const [socket, setSocket] = useState(null);
 	const [onlineUsers, setOnlineUsers] = useState([]);
+	const [typingUsers, setTypingUsers] = useState([]); // Array of user IDs currently typing
 	const { authUser } = useAuthContext();
 
 	useEffect(() => {
@@ -29,6 +30,14 @@ export const SocketContextProvider = ({ children }) => {
 				setOnlineUsers(users);
 			});
 
+			socket.on("typing", ({ senderId }) => {
+				setTypingUsers((prev) => [...new Set([...prev, senderId])]);
+			});
+
+			socket.on("stopTyping", ({ senderId }) => {
+				setTypingUsers((prev) => prev.filter((id) => id !== senderId));
+			});
+
 			return () => socket.close();
 		} else {
 			if (socket) {
@@ -38,5 +47,7 @@ export const SocketContextProvider = ({ children }) => {
 		}
 	}, [authUser]);
 
-	return <SocketContext.Provider value={{ socket, onlineUsers }}>{children}</SocketContext.Provider>;
+	return (
+		<SocketContext.Provider value={{ socket, onlineUsers, typingUsers }}>{children}</SocketContext.Provider>
+	);
 };

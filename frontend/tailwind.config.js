@@ -9,7 +9,10 @@ export default {
 	
 
 
-  plugins: [daisyui],
+	plugins: [daisyui],
+	daisyui: {
+		themes: ["winter", "dark", "cupcake", "retro", "luxury", "dracula", "cyberpunk"],
+	},
 
 
 };
